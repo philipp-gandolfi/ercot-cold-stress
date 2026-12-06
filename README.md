@@ -44,9 +44,25 @@ Texas produces a large share of US oil and gas, yet in February 2021 power and g
 
 ## What it does
 
-- `ercot-cold fetch --start 2026-01-01 --end 2026-01-31` downloads hourly ERCOT load with gridstatus (`pip install '.[fetch]'`).
-- `ercot-cold spell hours.csv --start ... --end ... --margin-floor-mw 3000` compares the spell's peak load with the peak of the 14 days before. If you add a `capacity_mw` column from a source you trust, it also reports the lowest margin and the hours below your floor; the tool does not invent capacity or a floor.
-- Every report ends with three findings of the FERC-NERC inquiry into February 2021: units lost output or failed to start, with equipment freezing and fuel problems among the causes; power losses at gas facilities cut gas production; the inquiry called for cold-weather preparedness and gas-electric coordination.
+- `ercot-cold fetch-eia930 --start 2021-01-31 --end 2021-02-21` reads EIA's public six-month EIA-930 file (no key) and keeps ERCOT's hours: demand, the day-ahead demand forecast, net generation and generation by fuel. The extract and its source note are in [`data/`](data/); the workflow **snapshot public data** rebuilds them.
+- The notebook [`notebooks/february_2021.ipynb`](notebooks/february_2021.ipynb) shows the spell day by day: forecast and demand peaks, the largest gap between them, and average gas, coal, nuclear and wind output. A test executes it on every run.
+- `ercot-cold spell hours.csv --start ... --end ...` compares the spell's peak load with the peak of the 14 days before. With a `capacity_mw` column from a source you trust it also reports the lowest margin and the hours below a floor you set; the tool invents neither.
+- Every report ends with three findings of the FERC-NERC inquiry into February 2021, as the inquiry stated them. The repository adds no cause of its own.
+
+## Result on the public extract
+
+`ercot-cold spell data/ercot_eia930_2021-01-31_2021-02-21.csv --start 2021-02-14 --end 2021-02-19` prints:
+
+```text
+Cold spell of 6 days: peak load 69,215 MW
+Peak of the 14 days before: 63,716 MW (+8.6%)
+Read it beside FERC-NERC, February 2021 Cold Weather Outages in Texas and the South Central United States:
+- Generating units lost output or failed to start; the inquiry identified equipment freezing and fuel problems among the causes.
+- Power losses at natural gas facilities contributed to the decline in gas production.
+- The inquiry recommended stronger cold-weather preparedness and better coordination between the gas and electricity systems.
+```
+
+Hours are UTC. Demand here is load served; during load shedding it understates what customers would have used.
 
 ## Run the checks
 
@@ -59,7 +75,7 @@ pytest -q
 
 ## Status: alpha
 
-The demo runs on invented hours, not ERCOT data. The fetch step uses gridstatus and has not run in this repository's CI. Load alone cannot show why supply fell short; outages by unit and fuel need other sources. The 2021 findings describe that event, not how the system would perform today.
+EIA-930 has no reserve or capacity series, so reserves are not shown; ERCOT's own reports hold them. Served demand cannot say how much load was shed or why. Values are as published by EIA and may be revised. The gridstatus path (`ercot-cold fetch`, extra `fetch`) is optional and not used for the published extract. The MODEL demo hours are invented.
 
 ## How this was built
 

@@ -1,0 +1,6 @@
+Cold spell of 6 days: peak load 69,215 MW
+Peak of the 14 days before: 63,716 MW (+8.6%)
+Read it beside FERC-NERC, February 2021 Cold Weather Outages in Texas and the South Central United States:
+- Generating units lost output or failed to start; the inquiry identified equipment freezing and fuel problems among the causes.
+- Power losses at natural gas facilities contributed to the decline in gas production.
+- The inquiry recommended stronger cold-weather preparedness and better coordination between the gas and electricity systems.
