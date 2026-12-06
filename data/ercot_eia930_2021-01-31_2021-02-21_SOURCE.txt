@@ -1,0 +1,2 @@
+Retrieved 2026-12-06 (UTC) from https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2021_Jan_Jun.csv
+U.S. Energy Information Administration, Form EIA-930, balancing authority ERCO, 528 hours, UTC hour ending 2021-01-31 to 2021-02-21. Values as published (MW).
